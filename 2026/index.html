@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tabby + James · Q4 2026 Unwrapped</title>
+<style>
+@font-face{font-family:"Figtree";font-weight:400;font-style:normal;font-display:swap;src:url("../fonts/figtree-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Figtree";font-weight:600;font-style:normal;font-display:swap;src:url("../fonts/figtree-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Figtree";font-weight:800;font-style:normal;font-display:swap;src:url("../fonts/figtree-latin-800-normal.woff2") format("woff2")}
+@font-face{font-family:"DM Serif Display";font-weight:400;font-style:normal;font-display:swap;src:url("../fonts/dm-serif-display-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Figtree";font-weight:900;font-style:normal;font-display:swap;src:url("../fonts/figtree-latin-900-normal.woff2") format("woff2")}
+
+/* Layout idea: full-height story slides, one bright colour per slide, huge bold type on a black stage.
+   Accessibility: every text/background pair is 4.5:1 or better; decorative motion is hidden from
+   assistive tech, can be paused, and switches off for reduced-motion and high-contrast preferences. */
+:root{
+  --black:#1a0a29; --green:#f0683a; --mint:#f4a08a; --white:#fff;
+  --pink:#f4a08a; --blue:#4a1f66; --orange:#f0683a; --purple:#4a1f66; --sky:#f4a08a; --cream:#f5e6cc; --ink:#1a0a29;
+  --serif:"DM Serif Display",Georgia,serif;
+  --font:"Figtree","Helvetica Neue",Helvetica,Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--black);color:var(--cream);font-family:var(--font);overflow:hidden;-webkit-tap-highlight-color:transparent}
+#stage{position:relative;height:100%;max-width:480px;margin:0 auto;overflow:hidden;user-select:none;-webkit-user-select:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid #000;outline-offset:2px;box-shadow:0 0 0 6px #fff}
+
+/* progress bars + controls */
+#bars{position:absolute;z-index:5;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:4px}
+.seg{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.seg i{display:block;height:100%;width:0;background:currentColor}
+.seg.done i{width:100%}
+.seg.active i{animation:fill var(--dur,8s) linear forwards}
+#stage.manual .seg.active i{animation:none;width:100%}
+@keyframes fill{to{width:100%}}
+#tools{position:absolute;z-index:6;right:12px;top:calc(max(10px,env(safe-area-inset-top)) + 14px);display:flex;gap:6px}
+.tb{width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.6);display:grid;place-items:center;cursor:pointer}
+.tb svg{display:block}
+
+/* slides */
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:150px;fill:currentColor;opacity:.09;pointer-events:none}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;justify-content:safe center;gap:18px;
+  padding:calc(72px + env(safe-area-inset-top)) 28px calc(48px + env(safe-area-inset-bottom));
+  background:var(--bg);color:var(--fg);overflow-x:hidden;overflow-y:auto;scrollbar-width:none}
+.slide::-webkit-scrollbar{display:none}
+.slide.on{display:flex;animation:enter .5s cubic-bezier(.2,.8,.2,1)}
+.slide.low{justify-content:flex-end}
+.slide.on > *{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.slide.on > *:nth-child(2){animation-delay:.08s}
+.slide.on > *:nth-child(3){animation-delay:.16s}
+.slide.on > *:nth-child(4){animation-delay:.24s}
+.slide.on > *:nth-child(5){animation-delay:.32s}
+.slide.on > .bgfx{animation:none}
+.slide > *:not(.bgfx):not(.photo):not(.wave):not(.grain){position:relative;z-index:1}
+.slide.on > .wave,.slide.on > .grain{animation:none}
+
+/* type */
+.eyebrow{font-weight:800;font-size:.9rem;letter-spacing:.18em;text-transform:uppercase}
+.huge{font-family:var(--serif);font-weight:400;font-size:clamp(48px,16vw,78px);line-height:.98;letter-spacing:-.01em;text-wrap:balance}
+.big{font-family:var(--serif);font-weight:400;font-size:clamp(34px,11vw,50px);line-height:1.02;letter-spacing:-.005em;text-wrap:balance}
+.stat{font-family:var(--serif);font-weight:400;font-size:clamp(120px,44vw,210px);line-height:.88;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sub{font-size:1.2rem;font-weight:600;line-height:1.35;text-wrap:balance}
+.list{list-style:none;display:flex;flex-direction:column;gap:14px}
+.list li{display:flex;align-items:center;gap:14px;font-weight:800;font-size:1.3rem;line-height:1.15}
+.list .n{font-family:var(--serif);font-size:2.1rem;font-weight:400;width:30px;flex:none;font-variant-numeric:tabular-nums}
+.list small{display:block;font-weight:600;font-size:1rem;opacity:.85;margin-top:2px}
+.art{flex:none;width:52px;height:52px;border-radius:6px}
+.chart{display:flex;align-items:flex-end;gap:14px;height:190px;margin-top:6px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
+.col b{font-size:1.4rem;font-weight:900;font-variant-numeric:tabular-nums}
+.col span{display:block;width:100%;background:currentColor;border-radius:6px 6px 0 0;min-height:8px}
+.col em{font-style:normal;font-weight:800;font-size:1rem}
+.cover{width:min(78vw,300px);aspect-ratio:1;border-radius:8px;box-shadow:0 24px 60px rgba(0,0,0,.45);align-self:center;display:grid;place-items:center;font-weight:900;font-size:64px}
+.trait{display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:1.15rem}
+.trait div{display:flex;justify-content:space-between}
+.track{height:12px;border-radius:6px;background:rgba(0,0,0,.3);overflow:hidden}
+.track i{display:block;height:100%;background:#000;border-radius:6px}
+.home{display:inline-block;margin-top:18px;color:var(--cream);font-weight:800;font-size:1rem;padding:12px 4px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.btn{text-decoration:none;display:inline-flex;align-items:center;font-weight:900;font-size:1.1rem;padding:15px 34px;min-height:48px;border-radius:99px;border:0;background:var(--orange);color:var(--ink);cursor:pointer;align-self:flex-start}
+.end .huge,.end .sub{text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.draft{position:absolute;z-index:3;bottom:max(10px,env(safe-area-inset-bottom));left:12px;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:99px;background:rgba(0,0,0,.8);color:#fff;pointer-events:none;white-space:nowrap}
+
+/* photo slide */
+.photo{position:absolute;inset:0;background-size:cover;background-position:center}
+.photo-ph{background:repeating-linear-gradient(135deg,#1f1f1f 0 18px,#262626 18px 36px);display:grid;place-items:center;text-align:center;color:#b3b3b3;font-weight:800;font-size:1.1rem;padding:30px}
+.slide.photoslide{justify-content:flex-end;padding:0 28px 0}
+.cap{margin:0 -28px;padding:80px 28px calc(48px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.92) 40%)}
+.cap .big{text-shadow:0 2px 12px rgba(0,0,0,.6)}
+
+/* ---------- animated backgrounds (decorative, aria-hidden) ---------- */
+.bgfx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.blob{position:absolute;filter:blur(48px);border-radius:50%;animation:floaty 9s ease-in-out infinite,morph 7s ease-in-out infinite}
+.vinyl{position:absolute;border-radius:50%;background:repeating-radial-gradient(circle,#0d0d0d 0 3px,#1b1b1b 3px 6px);animation:spin 12s linear infinite;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.vinyl::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 20%,rgba(255,255,255,.14) 25%,transparent 30% 70%,rgba(255,255,255,.14) 75%,transparent 80%)}
+.vinyl i{position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle,#1a0a29 0 7%,#f5e6cc 8%)}
+.ring{position:absolute;width:300px;height:300px;border-radius:50%;border:2px solid rgba(0,0,0,.35);animation:pulse 4.2s ease-out infinite}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle 3s ease-in-out infinite}
+.eqb{position:absolute;bottom:0;width:5.4%;height:62%;background:rgba(0,0,0,.16);border-radius:6px 6px 0 0;transform-origin:bottom;animation:eq 1.3s ease-in-out infinite}
+.mq{position:absolute;left:0;display:flex;width:max-content;font-weight:900;font-size:84px;line-height:1;white-space:pre;color:rgba(0,0,0,.07);letter-spacing:-.03em}
+.burst{position:absolute;left:50%;top:50%;width:1100px;height:1100px;margin:-550px 0 0 -550px;background:repeating-conic-gradient(rgba(255,255,255,.2) 0 9deg,transparent 9deg 18deg);animation:spin 50s linear infinite}
+.cf{position:absolute;top:0;width:var(--w);height:calc(var(--w) * 1.7);border-radius:2px;opacity:.85;animation:fall linear infinite}
+.note{position:absolute;bottom:-40px;color:rgba(20,0,20,.4);animation:noteUp linear infinite}
+.slide.on .list li{animation:inL .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * .09s + .3s)}
+.col span{transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * .12s + .3s)}
+.track i{animation:growX 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * .15s + .4s)}
+.slide.on > .photo{animation:kb 14s ease-out both}
+.slide.on > .cover{animation:rise .6s .08s both,pulseCover 3s 1s ease-in-out infinite}
+@keyframes enter{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:var(--dx,20px) var(--dy,-30px)}}
+@keyframes morph{0%,100%{border-radius:60% 40% 55% 45%/55% 60% 40% 45%}50%{border-radius:40% 60% 45% 55%/45% 40% 60% 55%}}
+@keyframes pulse{from{transform:scale(.4);opacity:.8}to{transform:scale(2.4);opacity:0}}
+@keyframes eq{0%,100%{transform:scaleY(.15)}50%{transform:scaleY(1)}}
+@keyframes slideL{to{transform:translateX(-50%)}}
+@keyframes slideR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes fall{from{transform:translateY(-8vh) rotate(0)}to{transform:translateY(110vh) rotate(720deg)}}
+@keyframes noteUp{0%{transform:translateY(0) rotate(-8deg);opacity:0}15%{opacity:1}to{transform:translateY(-85vh) rotate(12deg);opacity:0}}
+@keyframes twinkle{0%,100%{opacity:.1}50%{opacity:.85}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes growX{from{width:0}}
+@keyframes inL{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.14) translate(-2%,-2%)}}
+@keyframes pulseCover{50%{transform:scale(1.045)}}
+#stage.paused *{animation-play-state:paused !important}
+
+/* ---------- the sloth sticker ---------- */
+.sloth{position:absolute;z-index:4;right:14px;bottom:calc(34px + env(safe-area-inset-bottom));width:124px;pointer-events:none;
+  visibility:hidden;opacity:0;scale:.4;rotate:14deg;
+  transition:opacity .35s,scale .35s,rotate .35s,visibility 0s .35s}
+.sloth.show{visibility:visible;opacity:1;scale:1;rotate:-7deg;
+  transition:opacity .25s,scale .8s cubic-bezier(.3,1.7,.5,1),rotate .8s cubic-bezier(.3,1.7,.5,1),visibility 0s}
+.sloth img{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45));transform-origin:50% 90%}
+.sloth.show img{animation:wobble 3.2s ease-in-out .9s infinite}
+.say{position:absolute;right:100%;bottom:12%;margin-right:-4px;width:max-content;max-width:min(170px,44vw);background:#fff;color:#121212;font-weight:800;font-size:.95rem;line-height:1.25;padding:10px 12px;border-radius:14px 14px 4px 14px;box-shadow:0 6px 20px rgba(0,0,0,.35);opacity:0;rotate:7deg;transition:opacity .5s}
+.sloth.show .say{opacity:1;transition-delay:.9s}
+@keyframes wobble{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+
+/* ---------- user preferences ---------- */
+@media (prefers-reduced-motion:reduce){
+  .bgfx,.bgfx *,.slide.on,.slide.on > *,.slide.on .list li,.col span,.track i,.slide.on > .photo,.slide.on > .cover{animation:none!important}
+  .cf,.note{display:none}
+  .sloth{scale:1;rotate:-7deg;opacity:0;transition:opacity .4s,visibility 0s .4s}
+  .sloth.show{opacity:1;transition:opacity .4s,visibility 0s}
+  .sloth img{animation:none!important}
+}
+@media (prefers-contrast:more){.bgfx{display:none}}
+
+/* ---------- wrapped v5 additions ---------- */
+.vrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.vrow video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:#111;display:block;max-height:46vh}
+.vids .big{font-size:clamp(1.5rem,7vw,2rem)}
+.vids .vrow video{max-height:56vh}
+.mosaic.two{grid-template-columns:repeat(2,1fr);gap:8px}
+.list.quote li span:nth-child(2){font-size:1.35rem;font-weight:800;line-height:1.15}
+.list.quote small{font-size:.95rem;font-weight:600}
+
+.avatar{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid currentColor}
+.thumb{flex:none;width:56px;height:56px;border-radius:8px;object-fit:cover}
+.list .ct{margin-left:auto;font-size:1rem;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:6px}
+.list li{gap:12px}
+.mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mosaic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;animation:pop .6s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i) * .08s + .3s)}
+.mosaic img:nth-child(3n+1){rotate:-1.5deg}.mosaic img:nth-child(3n){rotate:1.5deg}
+.hours{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;align-items:end;height:170px;margin-top:6px}
+.hours i{display:block;background:rgba(0,0,0,.4);border-radius:4px 4px 0 0;transform-origin:bottom;animation:grow .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * .05s + .3s)}
+.hours i.pk{background:#000}
+.hlabels{display:flex;justify-content:space-between;font-weight:800;font-size:.9rem;margin-top:-6px}
+.route{position:relative}
+.route svg{display:block;width:100%;height:auto;overflow:visible}
+.route #rt{animation:dashmove 1.4s linear infinite}
+.plane{position:absolute;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;background:#1a0a29;clip-path:polygon(50% 0,100% 100%,50% 78%,0 100%);
+  offset-path:path("M52 38 Q150 -30 262 92");offset-rotate:auto 90deg;animation:fly 4.5s ease-in-out infinite;transform-origin:center;zoom:1}
+@keyframes dashmove{to{stroke-dashoffset:-22}}
+@keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-6deg)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.mosaic img,.hours i,.route #rt,.plane{animation:none!important}.plane{offset-distance:50%}}
+</style></head>
+<body>
+<main id="stage" aria-label="Our Q4 2026 Wrapped">
+  <div id="bars" aria-hidden="true"></div>
+  <div id="tools" role="group" aria-label="Story controls">
+    <button class="tb" id="bPrev" type="button" aria-label="Previous slide"></button>
+    <button class="tb" id="bPlay" type="button" aria-label="Pause"></button>
+    <button class="tb" id="bNext" type="button" aria-label="Next slide"></button>
+  </div>
+  <div id="slides"></div>
+  <div class="sloth" id="sloth" aria-hidden="true">
+    <div class="say" id="slothSay"></div>
+    <img alt="" width="460" height="563" src="img/sloth.webp">
+  </div>
+  <div class="draft" id="draftTag" aria-hidden="true">Draft</div>
+  <div class="sr" id="live" aria-live="polite" aria-atomic="true"></div>
+</main>
+
+<script>
+/* ============ EDIT THIS BLOCK: all the content lives here ============ */
+const C = {
+  draft: false,
+  names: "Tabby + James",
+  wrapDate: "2026-12-25",
+  qStart: "2026-09-16",
+  photos: 276, videos: 11,
+  months: [["Oct",127],["Nov",124],["Dec",25]],
+  hours: [[8,10],[9,3],[10,12],[11,15],[12,17],[13,21],[14,22],[15,8],[16,22],[17,4],[18,43],[19,55],[20,23],[21,12],[22,8]],
+  places: [
+    ["bridge","Newcastle","Home turf, plus the ice rink, 16 Dec",167],
+    ["krakow","Kraków","12 to 16 November",63],
+    ["zakopane","Zakopane & Kościelisko","Snow in the Tatras, 15 Nov",15],
+    ["pottery","Hoults Yard","Pottery night, 4 Nov",13],
+    ["beach","Whitley Bay","First beach day, 3 Oct",5]
+  ],
+  km: 3100,
+  dishes: [
+    ["bento","Sushi bento","Newcastle, 25 Nov"],
+    ["tiramisu","Homemade tiramisu","From scratch, 25 Oct"],
+    ["ramen","Kraków ramen","Late dinner, 14 Nov"],
+    ["rigatoni","Rigatoni & burrata","Cooked together, 25 Oct"],
+    ["roast","Sunday roast","8 Nov"]
+  ],
+  moments: [
+    ["krakow","Kraków weekend","12 to 16 Nov"],
+    ["pottery","Pottery night at Hoults Yard","4 Nov"],
+    ["ice_wide","Ice skating","16 Dec"],
+    ["beach","Whitley Bay beach day","3 Oct"],
+    ["zakopane","Snow in Zakopane","15 Nov"]
+  ],
+  mosaic: ["couple","beach","guinness","cinema","garden","pottery","krakow","salt","mountains","bento","tiramisu","lights"],
+    sloth: { say:"Hi Tabby!" },
+  message: "I knew from that first night. Merry Christmas, Tabby."
+};
+/* ===================================================================== */
+
+const DAY = 864e5;
+const days = Math.round((new Date(C.wrapDate) - new Date(C.qStart)) / DAY);
+const grad = i => { const h=[150,330,265,20,205][i%5]; return `linear-gradient(135deg,hsl(${h} 70% 45%),hsl(${(h+50)%360} 80% 30%))`; };
+const maxM = Math.max(...C.months.map(m=>m[1]));
+const maxH = Math.max(...C.hours.map(h=>h[1]));
+const peak = C.hours.filter(h=>h[0]===18||h[0]===19).reduce((a,h)=>a+h[1],0);
+const monthsLabel = "Photos per month: October 127, November 124, December 25 so far";
+const hoursLabel = `Photos by hour of the day. Busiest hours are 6pm and 7pm with ${peak} photos between them.`;
+
+/* background effects */
+const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();
+const fx=inner=>`<div class="bgfx" aria-hidden="true">${inner}</div>`;
+const blob=css=>`<div class="blob" style="${css}"></div>`;
+const stars=n=>Array.from({length:n},()=>`<i class="star" style="left:${rnd()*100}%;top:${rnd()*100}%;width:${2+rnd()*3}px;height:${2+rnd()*3}px;animation-delay:${-rnd()*4}s;animation-duration:${2+rnd()*3}s"></i>`).join("");
+const confetti=n=>{const c=["#f0683a","#f0683a","#f4a08a","#f0683a","#7b3fa0"];return Array.from({length:n},()=>`<i class="cf" style="left:${rnd()*100}%;background:${c[Math.floor(rnd()*5)]};animation-duration:${4+rnd()*5}s;animation-delay:${-rnd()*9}s;--w:${6+rnd()*6}px"></i>`).join("")};
+const notes=n=>Array.from({length:n},(_,i)=>`<b class="note" style="left:${8+rnd()*84}%;font-size:${20+rnd()*26}px;animation-duration:${6+rnd()*5}s;animation-delay:${-rnd()*8}s">${i%2?"♫":"♪"}</b>`).join("");
+const marquee=(t,rows)=>Array.from({length:rows},(_,r)=>{const x=(t+" ✦ ").repeat(8);return `<div class="mq" style="top:${r*(100/rows)}%;animation:${r%2?"slideR":"slideL"} ${26+r*3}s linear infinite"><span>${x}</span><span>${x}</span></div>`}).join("");
+const rings=(css,col)=>[0,1,2].map(i=>`<div class="ring" style="${css};${col?"border-color:"+col+";":""}animation-delay:${-i*1.4}s"></div>`).join("");
+const BG={
+  intro:fx(`${rings("left:50%;translate:-50% 0;top:calc(30vh - 150px)")}<div class="vinyl" style="left:50%;translate:-50% 0;top:9vh;width:min(400px,42vh);height:min(400px,42vh)"><i></i></div>${blob("width:200px;height:200px;left:-60px;bottom:8%;background:rgba(0,0,0,.2);--dx:40px;--dy:-50px")}`),
+  days:fx(`${blob("width:320px;height:320px;left:-100px;top:10%;background:#f0683a;opacity:.22;--dx:60px;--dy:40px")}${blob("width:320px;height:320px;right:-120px;bottom:5%;background:#f4a08a;opacity:.4;--dx:-50px;--dy:-60px")}${stars(26)}`),
+  pink:fx(Array.from({length:16},(_,i)=>`<i class="eqb" style="left:${i*6.4}%;animation-delay:${-((i*0.37)%1.3)}s;animation-duration:${1+((i*7)%5)/5}s"></i>`).join("")),
+  glow:fx(`${blob("width:340px;height:340px;right:-140px;top:-60px;background:#f0683a;opacity:.3;--dx:-50px;--dy:80px")}${blob("width:300px;height:300px;left:-120px;bottom:-40px;background:#7b3fa0;opacity:.35;--dx:60px;--dy:-60px")}`),
+  route:fx(`${stars(30)}${blob("width:300px;height:300px;left:-100px;bottom:-60px;background:#f0683a;opacity:.25;--dx:50px;--dy:-40px")}`),
+  mem:fx(marquee("BEE ✦ BOO",7)),
+  burst:fx(`<div class="burst"></div>`),
+  blobsG:fx(`${blob("width:340px;height:340px;right:-110px;top:6%;background:#000;opacity:.16;--dx:-40px;--dy:50px")}${blob("width:280px;height:280px;left:-100px;bottom:4%;background:#000;opacity:.14;--dx:50px;--dy:-40px")}`),
+  end:fx(`${blob("width:360px;height:360px;left:-120px;top:-100px;background:#f0683a;opacity:.4;--dx:50px;--dy:60px")}${confetti(30)}`)
+};
+
+const row = (cls,src,i,title,sub,right) => `<li style="--i:${i}"><span class="n" aria-hidden="true">${i+1}</span><img class="${cls}" src="img/${src}.jpg" alt=""><span>${title}<small>${sub}</small></span>${right?`<span class="ct">${right}</span>`:""}</li>`;
+
+const slides = [
+ /* 1 */ { cls:"low", bg:"var(--orange)", fg:"#1a0a29", dur:6, fx:BG.intro, html:`
+   <div class="eyebrow">${C.names || "Just the two of us"}</div>
+   <h1 class="huge">Your Q4 2026<br>Wrapped</h1>
+   <p class="sub">Tap to start.</p>`},
+ /* 2 */ { bg:"var(--purple)", fg:"#f5e6cc", dur:8, fx:BG.days, html:`
+   <div class="eyebrow">16 September</div>
+   <div class="stat" style="color:var(--mint)" data-count="8">8</div>
+   <h2 class="big">hour first date</h2>
+   <p class="sub">Three pubs. I forgot to eat. That was ${days} days ago.</p>`},
+ /* pubs */ { bg:"var(--pink)", fg:"#1a0a29", dur:11, fx:BG.glow, html:`
+   <div class="eyebrow">The first date, in order</div>
+   <ol class="list quote" role="list">
+     <li style="--i:0"><span class="n" aria-hidden="true">1</span><span>Assemble<small>Booked it. It was closed. We had no idea.</small></span></li>
+     <li style="--i:1"><span class="n" aria-hidden="true">2</span><span>Sandhill Arms</span></li>
+     <li style="--i:2"><span class="n" aria-hidden="true">3</span><span>Bridge Tavern</span></li>
+     <li style="--i:3"><span class="n" aria-hidden="true">4</span><span>Lady Greys<small>A lot of making out.</small></span></li>
+   </ol>
+   <p class="sub">We talked about everything. We were obsessed.</p>`},
+ /* phrase */ { bg:"var(--cream)", fg:"#1a0a29", dur:10, fx:BG.mem, html:`
+   <div class="eyebrow">Your most used phrases</div>
+   <ol class="list quote" role="list">
+     <li style="--i:0"><span class="n" aria-hidden="true">1</span><span>"Jeeezy peeps"</span></li>
+     <li style="--i:1"><span class="n" aria-hidden="true">2</span><span>"All overrr my face man"</span></li>
+     <li style="--i:2"><span class="n" aria-hidden="true">3</span><span>"Flat white? Flat white."<small>Me, making you a coffee every morning.</small></span></li>
+     <li style="--i:3"><span class="n" aria-hidden="true">4</span><span>"mwah x"</span></li>
+     <li style="--i:4"><span class="n" aria-hidden="true">5</span><span>"Ooooo I miss ya"</span></li>
+   </ol>`},
+ /* 5 */ { bg:"var(--black)", fg:"#f5e6cc", dur:11, fx:BG.glow, html:`
+   <div class="eyebrow" style="color:var(--mint)">Your top places</div>
+   <ol class="list" role="list">
+     ${C.places.map((p,i)=>row("avatar",p[0],i,p[1],p[2],p[3]+" photos")).join("")}
+   </ol>
+   <p class="sub" style="font-size:1rem">Plus Tynemouth and the Wieliczka salt mine.</p>`},
+ /* 6 */ { bg:"var(--orange)", fg:"#1a0a29", dur:10, fx:BG.route, html:`
+   <div class="eyebrow">How far you went</div>
+   <div class="stat" data-count="${C.km}" data-fmt="1" style="font-size:clamp(90px,31vw,150px)">${C.km.toLocaleString("en-GB")}</div>
+   <h2 class="big">km there and back to Kraków</h2>
+   <div class="route" role="img" aria-label="A flight path from Newcastle to Kraków, then south to Zakopane.">
+     <svg viewBox="0 0 340 170" aria-hidden="true">
+       <path id="rt" d="M52 38 Q150 -30 262 92" fill="none" stroke="#1a0a29" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>
+       <path d="M262 92 L250 140" fill="none" stroke="#1a0a29" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8" opacity=".85"/>
+       <circle cx="52" cy="38" r="8" fill="#1a0a29"/><circle cx="262" cy="92" r="8" fill="#1a0a29"/><circle cx="250" cy="140" r="6" fill="#1a0a29"/>
+       <text x="64" y="28" fill="#1a0a29" font-size="15" font-weight="800">Newcastle</text>
+       <text x="130" y="112" fill="#1a0a29" font-size="15" font-weight="800" text-anchor="end" transform="translate(150 -18)">Kraków</text>
+       <text x="238" y="158" fill="#1a0a29" font-size="14" font-weight="800" text-anchor="end">Zakopane</text>
+     </svg>
+     <div class="plane" aria-hidden="true"></div>
+   </div>
+   <p class="sub">Newcastle to Kraków is 1,548 km each way. Zakopane is another 84 km south.</p>`},
+ /* 7 */ { bg:"var(--pink)", fg:"#1a0a29", dur:10, fx:BG.burst, html:`
+   <div class="eyebrow">Your top dishes</div>
+   <ol class="list" role="list">
+     ${C.dishes.map((d,i)=>row("thumb",d[0],i,d[1],d[2])).join("")}
+   </ol>`},
+ /* olive */ { bg:"var(--purple)", fg:"#f5e6cc", dur:9, fx:BG.burst, html:`
+   <div class="eyebrow">Worst night out</div>
+   <h2 class="huge">A lovely restaurant that wasn't us.</h2>
+   <p class="sub">Too posh. I choked on spicy olive oil. Countless wines and a Guinness at Lady Greys suited us better.</p>`},
+ /* 8 */ { bg:"var(--cream)", fg:"#1a0a29", dur:10, fx:BG.blobsG, html:`
+   <div class="eyebrow">Your top moments</div>
+   <ol class="list" role="list">
+     ${C.moments.map((d,i)=>row("thumb",d[0],i,d[1],d[2])).join("")}
+   </ol>`},
+ /* ice videos */ { cls:"vids", bg:"var(--black)", fg:"#f5e6cc", dur:10, fx:BG.glow, html:`
+   <div class="eyebrow" style="color:var(--mint)">Date night, ice skating</div>
+   <div class="vrow" role="group" aria-label="Two short clips of Tabby skating and smiling on the ice">
+     <video muted loop playsinline preload="auto" poster="img/skate1.jpg" src="img/skate1.mp4" aria-hidden="true"></video>
+     <video muted loop playsinline preload="auto" poster="img/skate2.jpg" src="img/skate2.mp4" aria-hidden="true"></video>
+   </div>
+   <p class="sub">Keep watching these videos. I'm so down bad.</p>`},
+ /* song */ { bg:"var(--orange)", fg:"#1a0a29", dur:9, fx:fx(notes(14)), html:`
+   <div class="eyebrow">Our song</div>
+   <h2 class="huge">Why Did It Have to Be Me?</h2>
+   <p class="sub">The night we sang and danced to it.</p>
+   <a class="btn" style="background:#1a0a29;color:#f5e6cc" href="https://open.spotify.com/search/Why%20Did%20It%20Have%20to%20Be%20Me" target="_blank" rel="noopener">Listen on Spotify</a>`},
+ /* 9 */ { bg:"var(--black)", fg:"#f5e6cc", dur:9, fx:BG.glow, html:`
+   <div class="eyebrow" style="color:var(--mint)">Your Q4 in photos</div>
+   <div class="mosaic" role="img" aria-label="A collage of twelve favourite photos from the quarter">
+     ${C.mosaic.map((m,i)=>`<img src="img/${m}.jpg" alt="" style="--i:${i}">`).join("")}
+   </div>
+   <p class="sub">Some of our favourites.</p>`},
+ /* 10 */ { cls:"photoslide", bg:"var(--black)", fg:"#f5e6cc", dur:8, html:`
+   <div class="photo" role="img" aria-label="The two of you in Kraków, smiling in front of a red brick building" style="background-image:url('img/hero_krakow.jpg')"></div>
+   <div class="cap"><div class="eyebrow" style="margin-bottom:6px;color:var(--mint)">Weekend away</div><h2 class="big">Kraków, 13 November</h2></div>`},
+ /* 11 */ { cls:"photoslide", bg:"var(--black)", fg:"#f5e6cc", dur:8, html:`
+   <div class="photo" role="img" aria-label="The two of you holding your pottery bowls in front of a shelf" style="background-image:url('img/hero_pottery.jpg')"></div>
+   <div class="cap"><div class="eyebrow" style="margin-bottom:6px;color:var(--mint)">Pottery night</div><h2 class="big">Hoults Yard, 4 November</h2></div>`},
+ /* 13 */ { last:true, cls:"end", bg:"var(--purple)", fg:"#f5e6cc", fx:BG.end, html:`
+   <div class="eyebrow" style="color:var(--mint)">${C.names || "Just the two of us"}</div>
+   <h2 class="huge">${C.message}</h2>
+   <p class="sub">Love, James x</p>
+   <button class="btn" id="replay" type="button">Play again</button>
+   <a class="home" href="../">All our unwrapped</a>`}
+];
+
+const ICON = {
+  prev:`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  next:`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  pause:`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="#fff"/><rect x="14" y="5" width="4" height="14" rx="1" fill="#fff"/></svg>`,
+  play:`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="#fff"/></svg>`
+};
+
+const stage = document.getElementById("stage");
+const bars = document.getElementById("bars");
+const wrap = document.getElementById("slides");
+const live = document.getElementById("live");
+const bPrev = document.getElementById("bPrev"), bNext = document.getElementById("bNext"), bPlay = document.getElementById("bPlay");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (reduce) { stage.classList.add("manual"); bPlay.hidden = true; }
+if (!C.draft) document.getElementById("draftTag").remove();
+
+wrap.innerHTML = slides.map((s,i)=>`<section class="slide ${s.cls||""}" style="--bg:${s.bg};--fg:${s.fg}" aria-label="Slide ${i+1} of ${slides.length}">${s.fx||""}${s.cls==="photoslide"?"":`<svg class="wave" aria-hidden="true" viewBox="0 0 400 150" preserveAspectRatio="none"><path d="M0 70 C60 20 120 20 190 62 S330 110 400 50 L400 150 L0 150Z"/></svg>`}<div class="grain" aria-hidden="true"></div>${s.html}</section>`).join("");
+bars.innerHTML = slides.map(()=>`<div class="seg"><i></i></div>`).join("");
+bPrev.innerHTML = ICON.prev; bNext.innerHTML = ICON.next; bPlay.innerHTML = ICON.pause;
+const els = [...wrap.children], segs = [...bars.children];
+let cur = -1, userPaused = false;
+
+function syncVideos(){ els.forEach((e,i)=>e.querySelectorAll('video').forEach(v=>{ if(i===cur && !userPaused && !reduce){ const p=v.play(); if(p&&p.catch) p.catch(()=>{}); } else v.pause(); })); }
+function setPaused(v){
+  userPaused = v; setTimeout(syncVideos,0);
+  stage.classList.toggle("paused", v);
+  bPlay.setAttribute("aria-label", v ? "Play" : "Pause");
+  bPlay.innerHTML = v ? ICON.play : ICON.pause;
+}
+bPlay.addEventListener("click",()=>setPaused(!userPaused));
+bPrev.addEventListener("click",()=>go(cur-1));
+bNext.addEventListener("click",()=>go(cur+1));
+
+function announce(n){
+  const parts = [...els[n].children]
+    .filter(c=>!c.classList.contains("bgfx") && !c.classList.contains("wave") && !c.classList.contains("grain") && !c.matches("button"))
+    .map(c=>(c.getAttribute("aria-label") && !c.matches("section") ? c.getAttribute("aria-label") : c.innerText).trim())
+    .filter(Boolean);
+  live.textContent = `Slide ${n+1} of ${slides.length}. ` + parts.join(". ");
+}
+
+function go(n){
+  n = Math.max(0, Math.min(slides.length-1, n));
+  els.forEach((e,i)=>e.classList.toggle("on", i===n));
+  segs.forEach((s,i)=>{
+    s.classList.toggle("done", i<n);
+    s.classList.remove("active");
+    s.style.color = slides[n].fg;
+    s.style.background = slides[n].fg==="#1a0a29" ? "rgba(0,0,0,.3)" : "rgba(255,255,255,.35)";
+  });
+  void bars.offsetWidth;                           // restart the fill animation
+  const seg = segs[n];
+  seg.style.setProperty("--dur",(slides[n].dur||8)+"s");
+  if (slides[n].last) seg.classList.add("done"); else seg.classList.add("active");
+  cur = n;
+  syncVideos();
+  announce(n);
+  els[n].scrollTop = 0;
+  els[n].querySelectorAll("[data-count]").forEach(countUp);
+  if (n >= 6 && !slothShown) slothTimers.push(setTimeout(slothShow, 1500));   // fast tappers still get the sloth
+}
+function countUp(el){
+  const end = +el.dataset.count;
+  if (reduce) { el.textContent = el.dataset.fmt ? end.toLocaleString("en-GB") : end; return; }
+  const t0 = performance.now(), dur = 1400;
+  (function f(t){
+    const p = Math.min(1,(t-t0)/dur);
+    const val = Math.round(end*(1-Math.pow(1-p,3))); el.textContent = el.dataset.fmt ? val.toLocaleString("en-GB") : val;
+    if (p<1) requestAnimationFrame(f);
+  })(t0);
+}
+bars.addEventListener("animationend",e=>{
+  if (e.target.parentElement===segs[cur] && !userPaused) go(cur+1);
+});
+
+/* the sloth: pops up once in the bottom right, a random 9-18 seconds after you start, on whichever slide you're on */
+const sloth = document.getElementById("sloth"), say = document.getElementById("slothSay");
+say.textContent = C.sloth.say;
+let slothShown = false, slothTimers = [];
+function slothShow(){
+  if (slothShown) return;
+  slothShown = true;
+  sloth.classList.add("show");
+  live.textContent = "A sloth waves from the bottom right corner and says: " + C.sloth.say;
+  slothTimers.push(setTimeout(()=>sloth.classList.remove("show"), 6000));
+}
+function slothSchedule(){
+  slothTimers.forEach(clearTimeout); slothTimers = [];
+  slothShown = false;
+  sloth.classList.remove("show");
+  slothTimers.push(setTimeout(slothShow, 9000 + Math.random()*9000));
+}
+
+/* tap left third = back, rest = forward; press and hold pauses */
+let downAt=0, held=false, holdT;
+stage.addEventListener("pointerdown",e=>{
+  if (e.target.closest("button,a")) return;
+  downAt = Date.now(); held=false;
+  holdT = setTimeout(()=>{ held=true; stage.classList.add("paused"); }, 220);
+});
+function release(e, cancel){
+  clearTimeout(holdT);
+  if (!userPaused) stage.classList.remove("paused");
+  if (cancel || held || !downAt) { downAt=0; return; }
+  const r = stage.getBoundingClientRect();
+  (e.clientX - r.left) < r.width/3 ? go(cur-1) : go(cur+1);
+  downAt=0;
+}
+stage.addEventListener("pointerup",e=>release(e,false));
+stage.addEventListener("pointercancel",e=>release(e,true));
+addEventListener("keydown",e=>{
+  const onBtn = e.target.closest && e.target.closest("button");
+  if (e.key==="ArrowRight" || (e.key===" " && !onBtn)) { e.preventDefault(); go(cur+1); }
+  if (e.key==="ArrowLeft") go(cur-1);
+});
+document.getElementById("replay").addEventListener("click",()=>{ setPaused(false); slothSchedule(); go(0); });
+slothSchedule();
+go(0);
+</script>
+</body>
+</html>
