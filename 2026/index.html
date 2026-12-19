@@ -90,6 +90,21 @@ button:focus-visible{outline:3px solid #000;outline-offset:2px;box-shadow:0 0 0 
 .photo-ph{background:repeating-linear-gradient(135deg,#1f1f1f 0 18px,#262626 18px 36px);display:grid;place-items:center;text-align:center;color:#b3b3b3;font-weight:800;font-size:1.1rem;padding:30px}
 .slide.photoslide{justify-content:flex-end;padding:0 28px 0}
 .cap{margin:0 -28px;padding:80px 28px calc(48px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.92) 40%)}
+.slide.photoslide .cap{padding-right:150px}
+.polys{display:flex;justify-content:center;align-items:center;gap:0;margin:4px 0 2px}
+.polys img{width:50%;height:auto;aspect-ratio:1;object-fit:cover;border:6px solid #f5e6cc;border-radius:3px;box-shadow:0 14px 30px rgba(0,0,0,.35);background:#f5e6cc}
+.polys img:nth-child(1){rotate:-5deg;margin-right:-6%}
+.polys img:nth-child(2){rotate:4deg;margin-top:28px}
+.slide.on .polys img{animation:pop .6s cubic-bezier(.2,1.4,.4,1) both;animation-delay:.35s}
+.slide.on .polys img:nth-child(2){animation-delay:.5s}
+.dates{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.dates li{display:grid;grid-template-columns:98px 1fr;gap:12px;align-items:baseline;font-weight:700;font-size:1.1rem;line-height:1.25}
+.dates .d{font-family:var(--serif);font-size:1.35rem;line-height:1.1}
+.chap .huge{font-size:clamp(44px,14vw,64px)}
+.chap .polys img{width:44%}
+.chap .dates{gap:10px}
+.chap .dates li{font-size:1rem;line-height:1.28;grid-template-columns:92px 1fr}
+.cap .sub{margin-top:8px;font-size:1.1rem;font-weight:600}
 .cap .big{text-shadow:0 2px 12px rgba(0,0,0,.6)}
 
 /* ---------- animated backgrounds (decorative, aria-hidden) ---------- */
@@ -152,8 +167,9 @@ button:focus-visible{outline:3px solid #000;outline-offset:2px;box-shadow:0 0 0 
 @media (prefers-contrast:more){.bgfx{display:none}}
 
 /* ---------- wrapped v5 additions ---------- */
-.vrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.vrow{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 .vrow video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:#111;display:block;max-height:46vh}
+.vplay{position:absolute;left:50%;top:50%;translate:-50% -50%;width:72px;height:72px;border-radius:50%;border:0;background:var(--orange);color:var(--ink);font-size:28px;padding-left:5px;cursor:pointer;z-index:2;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .vids .big{font-size:clamp(1.5rem,7vw,2rem)}
 .vids .vrow video{max-height:56vh}
 .mosaic.two{grid-template-columns:repeat(2,1fr);gap:8px}
@@ -172,14 +188,69 @@ button:focus-visible{outline:3px solid #000;outline-offset:2px;box-shadow:0 0 0 
 .hours i.pk{background:#000}
 .hlabels{display:flex;justify-content:space-between;font-weight:800;font-size:.9rem;margin-top:-6px}
 .route{position:relative}
-.route svg{display:block;width:100%;height:auto;overflow:visible}
-.route #rt{animation:dashmove 1.4s linear infinite}
+.route svg{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 14px 34px rgba(26,10,41,.22)}
+.pulse{transform-box:fill-box;transform-origin:center;animation:ping 2.4s var(--expo) infinite}.p2{animation-delay:1.2s}
+@keyframes ping{0%{transform:scale(.4);opacity:.45}100%{transform:scale(2.2);opacity:0}}
+.arc{animation:dashmove 1.6s linear infinite}
+
 .plane{position:absolute;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;background:#1a0a29;clip-path:polygon(50% 0,100% 100%,50% 78%,0 100%);
   offset-path:path("M52 38 Q150 -30 262 92");offset-rotate:auto 90deg;animation:fly 4.5s ease-in-out infinite;transform-origin:center;zoom:1}
 @keyframes dashmove{to{stroke-dashoffset:-22}}
 @keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
 @keyframes pop{from{opacity:0;transform:scale(.6) rotate(-6deg)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.mosaic img,.hours i,.route #rt,.plane{animation:none!important}.plane{offset-distance:50%}}
+
+/* ===== Apple-style motion + depth ===== */
+:root{--spring:cubic-bezier(.32,.72,0,1);--expo:cubic-bezier(.16,1,.3,1)}
+@keyframes enter{from{opacity:0;transform:scale(1.05);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+@keyframes rise{from{opacity:0;transform:translateY(28px) scale(.985);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}
+@keyframes inL{from{opacity:0;transform:translateY(20px) scale(.97);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.slide.on{animation:enter .75s var(--spring)}
+.slide.on > *{animation:rise .9s var(--spring) both}
+.slide.on > *:nth-child(2){animation-delay:.1s}
+.slide.on > *:nth-child(3){animation-delay:.2s}
+.slide.on > *:nth-child(4){animation-delay:.3s}
+.slide.on > *:nth-child(5){animation-delay:.4s}
+.slide.on .list li{animation:inL .8s var(--spring) both;animation-delay:calc(var(--i) * .1s + .35s)}
+.slide.on .dates li{animation:inL .8s var(--spring) both;animation-delay:calc(var(--i) * .12s + .7s)}
+.slide{transition:transform .5s var(--spring),border-radius .5s var(--spring)}
+#stage.paused .slide.on{transform:scale(.965);border-radius:30px}
+.tb{background:rgba(24,10,36,.34);-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.4);transition:transform .25s var(--spring),background .25s}
+.tb:active{transform:scale(.88);background:rgba(24,10,36,.5)}
+.seg{height:3px;border-radius:3px}
+.btn,.vplay{transition:transform .3s var(--spring)}
+.btn:active,.vplay:active{transform:scale(.94)}
+.huge,.big,.stat{will-change:translate;translate:calc(var(--tx,0) * -5px) calc(var(--ty,0) * -4px)}
+.polys img:nth-child(1){translate:calc(var(--tx,0) * 9px) calc(var(--ty,0) * 7px)}
+.polys img:nth-child(2){translate:calc(var(--tx,0) * -7px) calc(var(--ty,0) * -5px)}
+.vrow video{translate:calc(var(--tx,0) * 4px) calc(var(--ty,0) * 3px)}
+
+/* the record on the first slide */
+.rec3d{align-self:center;width:min(78vw,320px,38vh);aspect-ratio:1;perspective:900px;margin:0 auto 6px;position:relative}
+.rec-shadow{position:absolute;left:6%;right:6%;bottom:-6%;height:14%;border-radius:50%;background:rgba(26,10,41,.55);filter:blur(18px);translate:calc(var(--tx,0) * -14px) calc(var(--ty,0) * -8px)}
+.rec{position:relative;width:100%;height:100%;border-radius:50%;transform:rotateX(calc(var(--ty,0) * -16deg)) rotateY(calc(var(--tx,0) * 18deg));transform-style:preserve-3d;box-shadow:0 22px 50px rgba(0,0,0,.4)}
+.rec .disc{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,#0b0b0b 0 2px,#1d1d1d 2px 4px);animation:spin 16s linear infinite}
+.rec .disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.05) 0 3deg,transparent 3deg 9deg)}
+.rec .sheen{position:absolute;inset:0;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+  background:conic-gradient(from calc(var(--tx,0) * 70deg + 15deg),transparent 0 16%,rgba(255,255,255,.34) 22%,transparent 30% 66%,rgba(255,255,255,.26) 72%,transparent 80%),
+             radial-gradient(circle at calc(50% + var(--tx,0) * 24%) calc(50% + var(--ty,0) * 24%),rgba(255,255,255,.2),transparent 42%)}
+.rec .label{position:absolute;left:33%;top:33%;width:34%;height:34%;border-radius:50%;object-fit:cover;border:3px solid #f5e6cc;box-shadow:0 0 0 2px #0b0b0b;translate:calc(var(--tx,0) * 4px) calc(var(--ty,0) * 3px);transform:translateZ(6px)}
+.rec .hole{position:absolute;left:48.5%;top:48.5%;width:3%;height:3%;border-radius:50%;background:#1a0a29;transform:translateZ(8px)}
+.slide.on .rec3d{animation:recIn 1.1s var(--spring) both}
+@keyframes recIn{from{opacity:0;transform:scale(.7) rotate(-35deg);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.tilthint{font-size:.9rem;font-weight:700;opacity:.75;letter-spacing:.02em}
+@media (prefers-reduced-motion:reduce){.huge,.big,.stat,.polys img,.vrow video,.rec,.rec-shadow,.rec .label{translate:none!important;transform:none!important}.rec .disc{animation:none!important}}
+
+/* word-by-word headline reveal */
+.w{display:inline-block}
+.slide.on > .huge,.slide.on > .big{animation:none}
+.slide.on .w{animation:wordIn .95s var(--spring) both;animation-delay:calc(var(--w) * .07s + .12s)}
+@keyframes wordIn{from{opacity:0;transform:translateY(.5em);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+.slide.on > .stat{animation:statIn 1.1s var(--spring) both}
+@keyframes statIn{from{opacity:0;transform:scale(.82) translateY(10px);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
+.stat{font-variant-numeric:tabular-nums}
+#stage{transition:background-color .8s var(--expo)}
+@media (prefers-reduced-motion:reduce){.slide.on .w,.slide.on > .stat{animation:none!important}}
 </style></head>
 <body>
 <main id="stage" aria-label="Our Q4 2026 Wrapped">
@@ -213,7 +284,7 @@ const C = {
     ["krakow","Kraków","12 to 16 November",63],
     ["zakopane","Zakopane & Kościelisko","Snow in the Tatras, 15 Nov",15],
     ["pottery","Hoults Yard","Pottery night, 4 Nov",13],
-    ["beach","Whitley Bay","First beach day, 3 Oct",5]
+    ["beach","Whitley Bay","Beach day, 3 Oct",5]
   ],
   km: 3100,
   dishes: [
@@ -232,12 +303,13 @@ const C = {
   ],
   mosaic: ["couple","beach","guinness","cinema","garden","pottery","krakow","salt","mountains","bento","tiramisu","lights"],
     sloth: { say:"Hi Tabby!" },
-  message: "I knew from that first night. Merry Christmas, Tabby."
+  message: "I knew from our first night how much I loved you, and how serious this was."
 };
 /* ===================================================================== */
 
 const DAY = 864e5;
-const days = Math.round((new Date(C.wrapDate) - new Date(C.qStart)) / DAY);
+const todayLondon = new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London'}).format(new Date());
+const days = Math.max(0, Math.round((Date.parse(todayLondon) - Date.parse(C.qStart)) / DAY));
 const grad = i => { const h=[150,330,265,20,205][i%5]; return `linear-gradient(135deg,hsl(${h} 70% 45%),hsl(${(h+50)%360} 80% 30%))`; };
 const maxM = Math.max(...C.months.map(m=>m[1]));
 const maxH = Math.max(...C.hours.map(h=>h[1]));
@@ -269,16 +341,17 @@ const BG={
 const row = (cls,src,i,title,sub,right) => `<li style="--i:${i}"><span class="n" aria-hidden="true">${i+1}</span><img class="${cls}" src="img/${src}.jpg" alt=""><span>${title}<small>${sub}</small></span>${right?`<span class="ct">${right}</span>`:""}</li>`;
 
 const slides = [
- /* 1 */ { cls:"low", bg:"var(--orange)", fg:"#1a0a29", dur:6, fx:BG.intro, html:`
-   <div class="eyebrow">${C.names || "Just the two of us"}</div>
-   <h1 class="huge">Your Q4 2026<br>Wrapped</h1>
-   <p class="sub">Tap to start.</p>`},
- /* 2 */ { bg:"var(--purple)", fg:"#f5e6cc", dur:8, fx:BG.days, html:`
+ /* 1 */ { bg:"var(--orange)", fg:"#1a0a29", dur:7, fx:BG.glow, html:`
+   <div class="rec3d" role="img" aria-label="A vinyl record with a photo of Tabby and James on the label"><div class="rec-shadow"></div><div class="rec"><div class="disc"></div><div class="sheen"></div><img class="label" src="img/couple.jpg" alt=""></div></div>
+   <div class="eyebrow">Tabby + James</div>
+   <h1 class="huge">Your Q4 2026 Wrapped</h1>
+   <p class="sub" id="introSub">Tap to start.</p>`},
+ /* 2 */ { bg:"var(--purple)", fg:"#f5e6cc", dur:7, fx:BG.days, html:`
    <div class="eyebrow">16 September</div>
-   <div class="stat" style="color:var(--mint)" data-count="8">8</div>
-   <h2 class="big">hour first date</h2>
-   <p class="sub">Three pubs. I forgot to eat. That was ${days} days ago.</p>`},
- /* pubs */ { bg:"var(--pink)", fg:"#1a0a29", dur:11, fx:BG.glow, html:`
+   <div class="stat" style="color:var(--mint)" data-count="${days}">${days}</div>
+   <h2 class="big">days since our first date</h2>
+   <p class="sub">It lasted 8 hours. Three pubs, and I forgot to eat. And counting.</p>`},
+ /* pubs */ { bg:"var(--purple)", fg:"#f5e6cc", dur:11, fx:BG.glow, html:`
    <div class="eyebrow">The first date, in order</div>
    <ol class="list quote" role="list">
      <li style="--i:0"><span class="n" aria-hidden="true">1</span><span>Assemble<small>Booked it. It was closed. We had no idea.</small></span></li>
@@ -287,6 +360,52 @@ const slides = [
      <li style="--i:3"><span class="n" aria-hidden="true">4</span><span>Lady Greys<small>A lot of making out.</small></span></li>
    </ol>
    <p class="sub">We talked about everything. We were obsessed.</p>`},
+ /* oct */ { cls:"chap", bg:"var(--orange)", fg:"#1a0a29", dur:12, fx:BG.glow, html:`
+   <div class="eyebrow">Q4 2026</div>
+   <h2 class="huge">October</h2>
+   <div class="polys"><img src="img/beach.jpg" alt="Tabby and James on the beach in sunglasses" width="520" height="520"><img src="img/tiramisu.jpg" alt="A slice of homemade tiramisu" width="520" height="520"></div>
+   <ol class="dates" role="list"><li style="--i:0"><span class="d">3 Oct</span><span>Easily one of our favourite days. Pablo, a walk with my fav, pints at Free Trade, and a bit of 'I love sushi' to finish.</span></li><li style="--i:1"><span class="d">25 Oct</span><span>Easiest cooking and baking we've ever done together. Hands down, the best tiramisu in the world.</span></li></ol>`},
+ /* nov */ { cls:"chap", bg:"var(--pink)", fg:"#1a0a29", dur:12, fx:BG.burst, html:`
+   <div class="eyebrow">Q4 2026</div>
+   <h2 class="huge">November</h2>
+   <div class="polys"><img src="img/pottery.jpg" alt="Tabby and James holding their pottery bowls" width="520" height="520"><img src="img/krakow.jpg" alt="Tabby and James in Kraków" width="520" height="520"></div>
+   <ol class="dates" role="list"><li style="--i:0"><span class="d">4 Nov</span><span>TJ cups at Hoults Yard. Unlikely to hold a drink, but gosh, they're cute.</span></li><li style="--i:1"><span class="d">12–16 Nov</span><span>A beautiful few days away. Salt mines, thermal baths and long nights in a jazz bar.</span></li></ol>`},
+ /* 6 */ { bg:"var(--pink)", fg:"#1a0a29", dur:8, fx:BG.route, html:`
+   <div class="eyebrow">Newcastle to Kraków</div>
+   <div class="stat" data-count="${C.km}" data-fmt="1" style="font-size:clamp(90px,31vw,150px)">${C.km.toLocaleString("en-GB")}</div>
+   <h2 class="big">km there and back</h2>
+   <div class="route" role="img" aria-label="A map from Newcastle to Kraków, with Zakopane just south of Kraków.">
+     <svg viewBox="0 0 340 236" aria-hidden="true">
+       <defs><clipPath id="mc"><rect width="340" height="236" rx="22"/></clipPath></defs>
+       <g clip-path="url(#mc)">
+         <rect width="340" height="236" fill="#f5e6cc" opacity=".6"/>
+         <path d="M298,91.8L279.9,92.1L267.7,90.1L270,82.6L283.6,77.1L293.9,80.1L298.3,82.8L297.2,87.5ZM186.7,0L182.6,10.6L176.7,0L186.7,0ZM174.9,0L156.5,20.9L143.3,25.2L129.7,15.7L127,0L174.9,0ZM61,236L62.1,220.2L51.9,205.2L44.6,197.8L29.6,192.2L28.6,181.4L41.4,178.1L57.9,182L54.8,164.9L64.1,171.4L87,159.5L90,146.8L98.7,143.6L100.1,149.1L104.7,149.4L109.2,155.6L116.1,162.9L121.2,161.7L129.8,168.6L132,170L134.9,169.6L134.9,169.6L139.5,173.6L153.7,176.4L148.7,186.6L147.5,197.1L144.8,199.6L140.3,198.3L140.6,202L133.4,210.1L133.2,216.6L138,214.3L141.3,220.6L140.9,224.6L143.8,229.9L140.4,234.1L140.8,236L61,236ZM253.7,0L250.1,8.7L239.8,13.2L236,44.3L230.5,61.1L218.5,59.4L212.9,73.3L201.5,74.1L198.3,57.5L190.1,37L182.6,10.6L182.6,10.6L186.7,0L253.7,0ZM340,135L333.6,132.8L323.6,131.5L316,131.9L310.6,136.2L305.9,136.8L305.7,129.7L302.6,122.3L308.5,119L308.6,112.4L305.9,106.2L305.4,98.8L315,98.9L325.7,92.6L327.9,83L336,77.5L335.1,69.7L340,67.3L340,135ZM340,185.8L338.7,186.1L336.4,188.3L332.2,188.3L329.7,191.7L322.4,193.1L319.1,195.4L314.5,191.8L308.2,191.7L302.1,190.1L297.8,193.3L297.1,189.3L291.6,185.3L293.6,179.3L296.3,175.3L298.4,176.2L295.9,169.4L304.9,156.7L309.8,154.9L310.8,150.5L305.9,136.8L310.6,136.2L316,131.9L323.6,131.5L333.6,132.8L340,135L340,185.8ZM305.4,98.8L305.9,106.2L308.6,112.4L308.5,119L302.6,122.3L305.7,129.7L305.9,136.8L310.8,150.5L309.8,154.9L304.9,156.7L295.9,169.4L298.4,176.2L296.3,175.3L286.9,169.5L279.8,171.7L275.2,170.1L269.3,173.4L264.4,168L260.3,170.1L259.8,169.2L255.2,161.6L247.9,160.7L247,155.9L240.2,154.1L238.7,158.1L233.4,155L234,150.7L226.6,149.3L221.9,144.3L217.9,134.2L218.7,128.7L216.2,120L212.6,114.2L215.4,109.8L213.1,101.4L219.8,96.5L235.2,88.7L247.6,82.9L257.5,85.8L258.2,89.9L267.7,90.1L279.9,92.1L298,91.8L303.1,93.6ZM241.3,189.7L240.5,195.7L235,195.8L236.9,198.9L233.6,208.3L231.7,210.7L223.1,211L218.1,214.3L210,213.2L195.9,209.5L193.7,204.5L184,207L182.8,209.7L176.8,207.7L171.8,207.3L167.3,204.6L168.8,201.1L168.5,198.5L171.4,197.7L176.4,201.7L177.8,197.9L186.5,198.5L193.6,195.9L198.3,196.3L201.4,199.3L202.3,196.8L200.9,187.3L204.4,185.4L207.9,178.5L215.2,183.3L220.8,177.2L224.3,176.1L231.9,180.6L236.6,179.9L241.1,182.7L240.3,184.6ZM291.6,185.3L297.1,189.3L297.8,193.3L291.8,196.3L287.1,206.2L281.2,216L273.2,218.6L267.1,218L259.5,221.7L255.8,223.9L247.7,221.1L240.3,215L237.2,213.3L235.3,208.4L233.6,208.3L236.9,198.9L235,195.8L240.5,195.7L241.3,189.7L246.3,193.5L250,195.1L258.2,193.3L259,190.3L262.9,189.9L267.7,187.6L268.8,188.5L273.4,186.7L275.8,183.2L279,182.3L289.5,186.8ZM340,190.6L339.3,189.7L336.4,188.3L336.4,188.3L338.7,186.1L340,185.8L340,190.6ZM286.2,236L285.7,232L279.7,228.7L278.6,224.2L273.2,218.6L281.2,216L287.1,206.2L291.8,196.3L297.8,193.3L302.1,190.1L308.2,191.7L314.5,191.8L319.1,195.4L322.4,193.1L329.7,191.7L332.2,188.3L336.4,188.3L339.3,189.7L340,190.6L340,236ZM335.1,69.7L336,77.5L327.9,83L325.7,92.6L315,98.9L305.4,98.8L303.1,93.6L298,91.8L297.2,87.5L298.3,82.8L293.9,80.1L283.6,77.1L281.5,62.4L292.8,57L309.3,58.1L319,56.3L320.4,60L325.6,61.2ZM340,67.3L335.1,69.7L325.6,61.2L320.4,60L319,56.3L309.3,58.1L292.8,57L281.5,62.4L281.8,49L286.7,37.6L296,31.3L303.8,45L311.7,44.6L313.6,30.6L322,27.3L326.3,29.6L334.8,36.4L340,36.4L340,67.3ZM340,36.4L334.8,36.4L326.3,29.6L322,27.3L313.6,30.6L314.7,19.5L311.1,21.9L304.9,15.2L304,4.2L313.9,0L340,0ZM213.1,101.4L215.4,109.8L212.6,114.2L216.2,120L218.7,128.7L217.9,134.2L221.9,144.3L217.5,145.9L215,144.1L212.5,147.1L205.4,150.1L201.7,154L194.5,157.4L196.3,161.9L197.3,168.4L202.3,172L207.9,178.5L204.4,185.4L200.9,187.3L202.3,196.8L201.4,199.3L198.3,196.3L193.6,195.9L186.5,198.5L177.8,197.9L176.4,201.7L171.4,197.7L168.5,198.5L157.9,194L155.9,197.2L147.5,197.1L148.7,186.6L153.7,176.4L139.5,173.6L134.9,169.6L135.4,163L133.4,159.5L134.6,149L132.9,132.5L138.8,132.5L141.3,126.5L143.8,111.6L142,106L143.9,102.5L152.1,101.6L154,105.2L160.6,97L158.4,90.7L157.9,81L165.4,83.3L171.7,80.6L171.9,87.2L181.8,91.2L181.7,97.2L191.8,94L197.3,89.4L208.4,96.1ZM260.6,236L256.8,233.4L250,233.6L241.5,231.2L236.9,231.6L234.8,234.5L231.2,231.2L229.5,236L220.9,236L220.9,236L220.8,233.4L214.5,231.2L212.1,236L210.6,236L210.6,236L208.5,232.6L208.7,227.7L209.1,227.5L216,228L217.8,225.6L221.1,227.9L225,228.2L225,224.2L228.4,222.8L229.4,217.1L237.2,213.3L237.2,213.3L240.3,215L247.7,221.1L255.8,223.9L259.5,221.7L261.9,227.2L265.1,231.2L261.6,236L260.6,236ZM168.5,198.5L168.8,201.1L167.3,204.6L171.8,207.3L176.8,207.7L176,213.6L171.7,216L164.4,214.2L162.3,219.9L157.6,220.4L155.9,218.1L150.3,222.9L145.6,223.6L141.3,220.6L138,214.3L133.2,216.6L133.4,210.1L140.6,202L140.3,198.3L144.8,199.6L147.5,197.1L155.9,197.2L157.9,194ZM133.4,159.5L135.4,163L134.9,169.6L132,170L129.8,168.6L130.9,160.1ZM134.6,149L133.4,159.5L130.9,160.1L129.8,168.6L121.2,161.7L116.1,162.9L109.2,155.6L104.7,149.4L100.1,149.1L98.7,143.6L106.5,140.5L113.8,141.8L122.9,138.5L129.1,145.4ZM142,106L143.8,111.6L141.3,126.5L138.8,132.5L132.9,132.5L134.6,149L129.1,145.4L122.9,138.5L113.8,141.8L106.5,140.5L111.6,136.2L120.3,112.4L133.8,105.5ZM0,81.8L1.2,87.3L0,92.7L0,81.8ZM0,96.3L5.3,96.1L12.7,99.5L12.7,99.5L14.4,111.4L6.9,125.9L0,129.7L0,96.3ZM140.8,236L140.4,234.1L143.8,229.9L140.9,224.6L141.3,220.6L145.6,223.6L150.3,222.9L155.9,218.1L157.6,220.4L162.3,219.9L164.4,214.2L171.7,216L176,213.6L176.8,207.7L176.8,207.7L182.8,209.7L184,207L193.7,204.5L195.9,209.5L210,213.2L208.9,220.2L211.3,226.2L203.4,224.2L195.4,229.2L195.9,236L140.8,236ZM171.7,80.6L165.4,83.3L157.9,81L153.9,71.4L153.6,53.3L155.3,48.5L158.1,43.1L166.8,42L170.3,36.9L178.2,31.7L177.9,41.2L174.9,47L176.1,52.1L181.5,54.8L179.1,61.5L176.1,59.6L169,72.2ZM195.9,61L199,69.8L193.1,83.8L182.8,74.1L181.4,66.8ZM0,92.7L1.2,87.3L0,81.8L0,78L0,78L7.5,77.4L18,88L12.7,99.5L12.7,99.5L5.3,96.1L0,96.3L0,92.7ZM43.3,107.3L43.4,107.3L44.8,97.6L38.2,87.2L38.1,87L26.1,83.9L23.7,79.3L27.3,71.6L24.1,66.7L18.8,75L18.2,58.1L13.2,49L16.8,30.1L24.5,14.9L32.3,16.4L44.2,14.8L33.7,35L43.7,32.5L54.5,32.6L52,47.4L43.1,63.4L53.3,64.5L54.1,66.4L62.9,86.8L69.6,89.5L75.7,108.6L78.5,115.1L90.5,118.2L89.2,128.5L84.2,133.2L88.1,141.4L79.3,149.6L66.1,149.5L49.3,153.8L44.7,150.7L38.2,157.9L29.1,156.2L22.1,162.1L16.9,159L31.3,142.6L40.2,139.3L40.1,139.2L24.7,136.6L21.9,130.3L32.2,125.3L26.8,116.5L28.7,105.7ZM210,213.2L218.1,214.3L223.1,211L231.7,210.7L233.6,208.3L235.3,208.4L237.2,213.3L229.4,217.1L228.4,222.8L225,224.2L225,228.2L221.1,227.9L217.8,225.6L216,228L209.1,227.5L211.3,226.2L208.9,220.2ZM296.3,175.3L293.6,179.3L291.6,185.3L289.5,186.8L279,182.3L275.8,183.2L273.4,186.7L268.8,188.5L267.7,187.6L262.9,189.9L259,190.3L258.2,193.3L250,195.1L246.3,193.5L241.3,189.7L240.3,184.6L241.1,182.7L242.5,179.4L246.9,179.6L250.2,178.1L250.5,176.7L252.4,176L253,172.6L255.3,171.9L256.8,169.2L259.8,169.2L260.3,170.1L264.4,168L269.3,173.4L275.2,170.1L279.8,171.7L286.9,169.5ZM221.9,144.3L226.6,149.3L234,150.7L233.4,155L238.7,158.1L240.2,154.1L247,155.9L247.9,160.7L255.2,161.6L259.8,169.2L256.8,169.2L255.3,171.9L253,172.6L252.4,176L250.5,176.7L250.2,178.1L246.9,179.6L242.5,179.4L241.1,182.7L236.6,179.9L231.9,180.6L224.3,176.1L220.8,177.2L215.2,183.3L207.9,178.5L202.3,172L197.3,168.4L196.3,161.9L194.5,157.4L201.7,154L205.4,150.1L212.5,147.1L215,144.1L217.5,145.9ZM229.5,236L231.2,231.2L234.8,234.5L236.9,231.6L241.5,231.2L250,233.6L256.8,233.4L260.6,236L229.5,236ZM261.6,236L265.1,231.2L261.9,227.2L259.5,221.7L259.5,221.7L267.1,218L273.2,218.6L278.6,224.2L279.7,228.7L285.7,232L286.2,236L261.6,236Z" fill="#1a0a29" opacity=".3"/>
+         <path id="arc" d="M57.9 80.7 L63.8 79.8 L69.6 78.9 L75.4 78.1 L81.2 77.3 L87.0 76.7 L92.7 76.1 L98.4 75.7 L104.1 75.5 L109.8 75.3 L115.4 75.4 L121.0 75.6 L126.6 75.9 L132.2 76.5 L137.7 77.2 L143.2 78.1 L148.7 79.2 L154.1 80.5 L159.5 82.1 L164.9 83.8 L170.2 85.7 L175.6 87.9 L180.8 90.2 L186.1 92.8 L191.3 95.5 L196.5 98.5 L201.7 101.6 L206.8 104.9 L211.9 108.4 L217.0 112.1 L222.0 115.9 L227.0 119.9 L232.0 124.0 L236.9 128.3 L241.8 132.6 L246.7 137.1 L251.5 141.6 L256.3 146.3 L261.1 150.9 L265.8 155.7 L270.5 160.5" fill="none" stroke="#1a0a29" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 8" class="arc"/>
+         <line x1="270.5" y1="160.5" x2="270.6" y2="172.1" stroke="#1a0a29" stroke-width="3" stroke-linecap="round"/>
+         <circle cx="57.9" cy="80.7" r="12" fill="#1a0a29" opacity=".25" class="pulse"/>
+         <circle cx="270.5" cy="160.5" r="12" fill="#1a0a29" opacity=".25" class="pulse p2"/>
+         <circle cx="57.9" cy="80.7" r="6" fill="#1a0a29"/><circle cx="270.5" cy="160.5" r="6" fill="#1a0a29"/><circle cx="270.6" cy="172.1" r="4.5" fill="#1a0a29"/>
+         <g class="plane"><path d="M7 0 L-5 5 L-3 0 L-5 -5Z" fill="#1a0a29"/><animateMotion dur="5s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .25 1"><mpath href="#arc"/></animateMotion></g>
+         <g font-family="Figtree,system-ui,sans-serif" font-weight="800" font-size="15" fill="#1a0a29" stroke="#f4a08a" stroke-width="4" paint-order="stroke" stroke-linejoin="round">
+           <text x="57.9" y="106.7" text-anchor="middle">Newcastle</text>
+           <text x="258.5" y="150.5" text-anchor="end">Kraków</text>
+           <text x="258.6" y="191.1" text-anchor="end">Zakopane</text>
+         </g>
+       </g>
+     </svg>
+   </div>
+   <p class="sub">1,548 km each way. On 15 November we went another 84 km south to Zakopane.</p>`},
+ /* ice videos */ { cls:"vids", bg:"var(--black)", fg:"#f5e6cc", dur:10, fx:BG.glow, html:`
+   <div class="eyebrow" style="color:var(--mint)">December: date night, ice skating</div>
+   <div class="vrow" role="group" aria-label="Two short clips of Tabby skating and smiling on the ice">
+     <video muted loop playsinline preload="auto" poster="img/skate1.jpg" src="img/skate1.mp4" aria-hidden="true"></video>
+     <video muted loop playsinline preload="auto" poster="img/skate2.jpg" src="img/skate2.mp4" aria-hidden="true"></video>
+   </div>
+   <p class="sub">Keep watching these videos. I'm so down bad.</p>`},
+ /* olive */ { bg:"var(--cream)", fg:"#1a0a29", dur:9, fx:BG.burst, html:`
+   <div class="eyebrow">Worst night out</div>
+   <h2 class="huge">A lovely restaurant that wasn't us.</h2>
+   <p class="sub">Too posh. I choked on spicy olive oil. Countless wines and a Guinness at Lady Greys suited us better.</p>`},
  /* phrase */ { bg:"var(--cream)", fg:"#1a0a29", dur:10, fx:BG.mem, html:`
    <div class="eyebrow">Your most used phrases</div>
    <ol class="list quote" role="list">
@@ -296,70 +415,32 @@ const slides = [
      <li style="--i:3"><span class="n" aria-hidden="true">4</span><span>"mwah x"</span></li>
      <li style="--i:4"><span class="n" aria-hidden="true">5</span><span>"Ooooo I miss ya"</span></li>
    </ol>`},
+ /* song */ { bg:"var(--cream)", fg:"#1a0a29", dur:9, fx:fx(notes(14)), html:`
+   <div class="eyebrow">Our song</div>
+   <h2 class="huge">Why Did It Have to Be Me?</h2>
+   <p class="sub">The night we sang and danced to it.</p>
+   <a class="btn" style="background:#1a0a29;color:#f5e6cc" href="https://open.spotify.com/search/Why%20Did%20It%20Have%20to%20Be%20Me" target="_blank" rel="noopener">Listen on Spotify</a>`},
  /* 5 */ { bg:"var(--black)", fg:"#f5e6cc", dur:11, fx:BG.glow, html:`
    <div class="eyebrow" style="color:var(--mint)">Your top places</div>
    <ol class="list" role="list">
      ${C.places.map((p,i)=>row("avatar",p[0],i,p[1],p[2],p[3]+" photos")).join("")}
    </ol>
    <p class="sub" style="font-size:1rem">Plus Tynemouth and the Wieliczka salt mine.</p>`},
- /* 6 */ { bg:"var(--orange)", fg:"#1a0a29", dur:10, fx:BG.route, html:`
-   <div class="eyebrow">How far you went</div>
-   <div class="stat" data-count="${C.km}" data-fmt="1" style="font-size:clamp(90px,31vw,150px)">${C.km.toLocaleString("en-GB")}</div>
-   <h2 class="big">km there and back to Kraków</h2>
-   <div class="route" role="img" aria-label="A flight path from Newcastle to Kraków, then south to Zakopane.">
-     <svg viewBox="0 0 340 170" aria-hidden="true">
-       <path id="rt" d="M52 38 Q150 -30 262 92" fill="none" stroke="#1a0a29" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>
-       <path d="M262 92 L250 140" fill="none" stroke="#1a0a29" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8" opacity=".85"/>
-       <circle cx="52" cy="38" r="8" fill="#1a0a29"/><circle cx="262" cy="92" r="8" fill="#1a0a29"/><circle cx="250" cy="140" r="6" fill="#1a0a29"/>
-       <text x="64" y="28" fill="#1a0a29" font-size="15" font-weight="800">Newcastle</text>
-       <text x="130" y="112" fill="#1a0a29" font-size="15" font-weight="800" text-anchor="end" transform="translate(150 -18)">Kraków</text>
-       <text x="238" y="158" fill="#1a0a29" font-size="14" font-weight="800" text-anchor="end">Zakopane</text>
-     </svg>
-     <div class="plane" aria-hidden="true"></div>
-   </div>
-   <p class="sub">Newcastle to Kraków is 1,548 km each way. Zakopane is another 84 km south.</p>`},
  /* 7 */ { bg:"var(--pink)", fg:"#1a0a29", dur:10, fx:BG.burst, html:`
    <div class="eyebrow">Your top dishes</div>
    <ol class="list" role="list">
      ${C.dishes.map((d,i)=>row("thumb",d[0],i,d[1],d[2])).join("")}
    </ol>`},
- /* olive */ { bg:"var(--purple)", fg:"#f5e6cc", dur:9, fx:BG.burst, html:`
-   <div class="eyebrow">Worst night out</div>
-   <h2 class="huge">A lovely restaurant that wasn't us.</h2>
-   <p class="sub">Too posh. I choked on spicy olive oil. Countless wines and a Guinness at Lady Greys suited us better.</p>`},
- /* 8 */ { bg:"var(--cream)", fg:"#1a0a29", dur:10, fx:BG.blobsG, html:`
-   <div class="eyebrow">Your top moments</div>
-   <ol class="list" role="list">
-     ${C.moments.map((d,i)=>row("thumb",d[0],i,d[1],d[2])).join("")}
-   </ol>`},
- /* ice videos */ { cls:"vids", bg:"var(--black)", fg:"#f5e6cc", dur:10, fx:BG.glow, html:`
-   <div class="eyebrow" style="color:var(--mint)">Date night, ice skating</div>
-   <div class="vrow" role="group" aria-label="Two short clips of Tabby skating and smiling on the ice">
-     <video muted loop playsinline preload="auto" poster="img/skate1.jpg" src="img/skate1.mp4" aria-hidden="true"></video>
-     <video muted loop playsinline preload="auto" poster="img/skate2.jpg" src="img/skate2.mp4" aria-hidden="true"></video>
-   </div>
-   <p class="sub">Keep watching these videos. I'm so down bad.</p>`},
- /* song */ { bg:"var(--orange)", fg:"#1a0a29", dur:9, fx:fx(notes(14)), html:`
-   <div class="eyebrow">Our song</div>
-   <h2 class="huge">Why Did It Have to Be Me?</h2>
-   <p class="sub">The night we sang and danced to it.</p>
-   <a class="btn" style="background:#1a0a29;color:#f5e6cc" href="https://open.spotify.com/search/Why%20Did%20It%20Have%20to%20Be%20Me" target="_blank" rel="noopener">Listen on Spotify</a>`},
  /* 9 */ { bg:"var(--black)", fg:"#f5e6cc", dur:9, fx:BG.glow, html:`
    <div class="eyebrow" style="color:var(--mint)">Your Q4 in photos</div>
    <div class="mosaic" role="img" aria-label="A collage of twelve favourite photos from the quarter">
      ${C.mosaic.map((m,i)=>`<img src="img/${m}.jpg" alt="" style="--i:${i}">`).join("")}
    </div>
    <p class="sub">Some of our favourites.</p>`},
- /* 10 */ { cls:"photoslide", bg:"var(--black)", fg:"#f5e6cc", dur:8, html:`
-   <div class="photo" role="img" aria-label="The two of you in Kraków, smiling in front of a red brick building" style="background-image:url('img/hero_krakow.jpg')"></div>
-   <div class="cap"><div class="eyebrow" style="margin-bottom:6px;color:var(--mint)">Weekend away</div><h2 class="big">Kraków, 13 November</h2></div>`},
- /* 11 */ { cls:"photoslide", bg:"var(--black)", fg:"#f5e6cc", dur:8, html:`
-   <div class="photo" role="img" aria-label="The two of you holding your pottery bowls in front of a shelf" style="background-image:url('img/hero_pottery.jpg')"></div>
-   <div class="cap"><div class="eyebrow" style="margin-bottom:6px;color:var(--mint)">Pottery night</div><h2 class="big">Hoults Yard, 4 November</h2></div>`},
  /* 13 */ { last:true, cls:"end", bg:"var(--purple)", fg:"#f5e6cc", fx:BG.end, html:`
    <div class="eyebrow" style="color:var(--mint)">${C.names || "Just the two of us"}</div>
-   <h2 class="huge">${C.message}</h2>
-   <p class="sub">Love, James x</p>
+   <h2 class="big">${C.message}</h2>
+   <p class="sub">Merry Christmas, Tabby. Love you so much, James x</p>
    <button class="btn" id="replay" type="button">Play again</button>
    <a class="home" href="../">All our unwrapped</a>`}
 ];
@@ -384,9 +465,12 @@ wrap.innerHTML = slides.map((s,i)=>`<section class="slide ${s.cls||""}" style="-
 bars.innerHTML = slides.map(()=>`<div class="seg"><i></i></div>`).join("");
 bPrev.innerHTML = ICON.prev; bNext.innerHTML = ICON.next; bPlay.innerHTML = ICON.pause;
 const els = [...wrap.children], segs = [...bars.children];
+wrap.querySelectorAll('h1.huge,h2.huge,h2.big').forEach(h=>{ if(h.children.length) return; h.innerHTML = h.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w" style="--w:${i}">${w}</span>`).join(' '); });
+let lastBg = slides[0].bg;
 let cur = -1, userPaused = false;
 
-function syncVideos(){ els.forEach((e,i)=>e.querySelectorAll('video').forEach(v=>{ if(i===cur && !userPaused && !reduce){ const p=v.play(); if(p&&p.catch) p.catch(()=>{}); } else v.pause(); })); }
+function showPlay(row){ if(!row||row.querySelector('.vplay')) return; const b=document.createElement('button'); b.className='vplay'; b.type='button'; b.setAttribute('aria-label','Play the videos'); b.textContent='\u25B6'; b.onclick=()=>{ row.querySelectorAll('video').forEach(v=>{ const p=v.play(); if(p&&p.catch) p.catch(()=>{}); }); b.remove(); }; row.appendChild(b); }
+function syncVideos(){ els.forEach((e,i)=>{ const row=e.querySelector('.vrow'); e.querySelectorAll('video').forEach(v=>{ if(i===cur && !userPaused){ if(reduce){ showPlay(row); } else { const p=v.play(); if(p&&p.catch) p.catch(()=>showPlay(row)); } } else v.pause(); }); }); }
 function setPaused(v){
   userPaused = v; setTimeout(syncVideos,0);
   stage.classList.toggle("paused", v);
@@ -407,6 +491,7 @@ function announce(n){
 
 function go(n){
   n = Math.max(0, Math.min(slides.length-1, n));
+  stage.style.background = lastBg; lastBg = slides[n].bg;
   els.forEach((e,i)=>e.classList.toggle("on", i===n));
   segs.forEach((s,i)=>{
     s.classList.toggle("done", i<n);
@@ -445,6 +530,7 @@ say.textContent = C.sloth.say;
 let slothShown = false, slothTimers = [];
 function slothShow(){
   if (slothShown) return;
+  if (els[cur] && els[cur].querySelector('.dates,.route,.vrow')){ slothTimers.push(setTimeout(slothShow,2500)); return; }
   slothShown = true;
   sloth.classList.add("show");
   live.textContent = "A sloth waves from the bottom right corner and says: " + C.sloth.say;
@@ -480,6 +566,41 @@ addEventListener("keydown",e=>{
   if (e.key==="ArrowLeft") go(cur-1);
 });
 document.getElementById("replay").addEventListener("click",()=>{ setPaused(false); slothSchedule(); go(0); });
+
+if (reduce) document.querySelectorAll('.route .plane').forEach(e=>e.remove());
+/* ===== tilt: phone gyroscope (or mouse on desktop) drives --tx / --ty ===== */
+(()=>{
+  if (reduce) return;
+  let tx=0, ty=0, cx=0, cy=0, base=null, on=false;
+  const clamp=(v)=>Math.max(-1,Math.min(1,v));
+  function onOrient(e){
+    if (e.gamma==null || e.beta==null) return;
+    if (base===null) base=e.beta;
+    tx = clamp(e.gamma/22); ty = clamp((e.beta-base)/22);
+    on = true;
+  }
+  function listen(){ addEventListener("deviceorientation", onOrient, true); }
+  async function ask(){
+    try{
+      if (typeof DeviceOrientationEvent!=="undefined" && typeof DeviceOrientationEvent.requestPermission==="function"){
+        const r = await DeviceOrientationEvent.requestPermission(); if (r==="granted") listen();
+      } else listen();
+    }catch(_){}
+  }
+  const coarse = matchMedia("(pointer:coarse)").matches;
+  if (coarse){
+    if (typeof DeviceOrientationEvent!=="undefined" && typeof DeviceOrientationEvent.requestPermission==="function") stage.addEventListener("pointerup", ask, {once:true}); else listen();
+    const hint=document.getElementById("introSub");
+    if (hint && "DeviceOrientationEvent" in window) hint.textContent="Tap to start. Tilt your phone.";
+  } else {
+    addEventListener("pointermove",e=>{ tx=clamp((e.clientX/innerWidth-.5)*2); ty=clamp((e.clientY/innerHeight-.5)*2); });
+  }
+  (function frame(){
+    cx += (tx-cx)*.09; cy += (ty-cy)*.09;
+    stage.style.setProperty("--tx",cx.toFixed(3)); stage.style.setProperty("--ty",cy.toFixed(3));
+    requestAnimationFrame(frame);
+  })();
+})();
 slothSchedule();
 go(0);
 </script>

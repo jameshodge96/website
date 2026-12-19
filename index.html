@@ -34,9 +34,9 @@ header{text-align:center;position:relative;z-index:1}
 .eyebrow{font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:.8rem;color:var(--salmon)}
 h1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(2.6rem,11vw,4.6rem);line-height:1;margin-top:8px;color:var(--cream)}
 
-.stage{position:relative;width:min(84vw,440px);aspect-ratio:1;margin-top:clamp(16px,6vw,40px);perspective:1100px;z-index:1}
+.stage{--tx:0;--ty:0;position:relative;width:min(84vw,440px);aspect-ratio:1;margin-top:clamp(16px,6vw,40px);perspective:1100px;z-index:1}
 /* the record peeking out of the top of the sleeve */
-.disc{position:absolute;left:50%;top:0;width:92%;aspect-ratio:1;translate:-50% 0;border-radius:50%;z-index:0;
+.disc{position:absolute;left:50%;top:0;width:92%;aspect-ratio:1;translate:calc(-50% + var(--tx,0) * -14px) calc(var(--ty,0) * -10px);border-radius:50%;z-index:0;
   background:
     radial-gradient(circle at 50% 50%,#f0683a 0 15%,#1a1a1a 15.5% 17%,transparent 17.5%),
     repeating-radial-gradient(circle at 50% 50%,#111 0 2px,#1c1c1c 2px 4px);
@@ -47,12 +47,14 @@ h1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(
 .disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 30%,rgba(255,255,255,.12) 38%,transparent 46% 80%,rgba(255,255,255,.1) 88%,transparent)}
 @keyframes peek{0%,100%{transform:translateY(-9%)}45%,60%{transform:translateY(-19%)}}
 .sleeve{position:absolute;inset:0;z-index:1;display:block;border-radius:6px;transform-style:preserve-3d;
-  transition:transform .25s ease-out,box-shadow .25s;
+  transition:box-shadow .25s;
   box-shadow:0 30px 60px -18px rgba(0,0,0,.65),0 8px 18px rgba(0,0,0,.35);
   outline-offset:6px}
 .sleeve img{display:block;width:100%;height:100%;border-radius:6px;object-fit:cover}
 .sleeve::after{content:"";position:absolute;inset:0;border-radius:6px;pointer-events:none;
-  background:linear-gradient(115deg,rgba(255,255,255,.18),transparent 35%,transparent 70%,rgba(0,0,0,.18))}
+  background:linear-gradient(calc(115deg + var(--tx,0) * 30deg),rgba(255,255,255,.22),transparent 38%,transparent 66%,rgba(0,0,0,.2))}
+.tiltbtn{font:inherit;font-weight:800;font-size:.9rem;letter-spacing:.06em;color:var(--cream);background:rgba(245,230,204,.14);border:1px solid rgba(245,230,204,.45);border-radius:99px;padding:12px 20px;min-height:44px;cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.tiltbtn:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
 .sleeve:focus-visible{outline:4px solid var(--cream);box-shadow:0 0 0 8px #000,0 30px 60px -18px rgba(0,0,0,.65)}
 .stage:hover .disc,.stage:focus-within .disc{animation:none;transform:translateY(-24%)}
 
@@ -84,16 +86,36 @@ h1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(
 </main>
 
 <script>
-/* a little tilt on pointer move (skipped for reduced motion) */
+/* tilt: phone motion (or mouse on desktop) moves the sleeve and the record */
 (()=>{
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const st=document.getElementById("stage"), sl=document.getElementById("sleeve");
-  st.addEventListener("pointermove",e=>{
-    if (e.pointerType==="touch") return;
-    const r=st.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-    sl.style.transform=`rotateY(${x*10}deg) rotateX(${-y*10}deg)`;
-  });
-  st.addEventListener("pointerleave",()=>{ sl.style.transform=""; });
+  let tx=0, ty=0, cx=0, cy=0, base=null;
+  const clamp=v=>Math.max(-1,Math.min(1,v));
+  const onOrient=e=>{ if(e.gamma==null||e.beta==null) return; if(base===null) base=e.beta; tx=clamp(e.gamma/22); ty=clamp((e.beta-base)/22); };
+  const listen=()=>addEventListener("deviceorientation",onOrient,true);
+  async function ask(){
+    try{ const r=await DeviceOrientationEvent.requestPermission(); if(r==="granted") listen(); return r==="granted"; }catch(_){ return false; }
+  }
+  let got=false;
+  const seen=e=>{ if(e.gamma!=null) got=true; };
+  if ("DeviceOrientationEvent" in window){ listen(); addEventListener("deviceorientation",seen,true); }
+  /* iPhone: motion needs a tap first. Only offer the button if no motion arrives. */
+  if (typeof DeviceOrientationEvent!=="undefined" && typeof DeviceOrientationEvent.requestPermission==="function" && matchMedia("(pointer:coarse)").matches){
+    setTimeout(()=>{
+      if (got) return;
+      const b=document.createElement("button"); b.type="button"; b.className="tiltbtn"; b.textContent="Tap to enable tilt";
+      b.addEventListener("click",async()=>{ if(await ask()) b.remove(); else b.textContent="Tilt is off"; });
+      document.querySelector("main").appendChild(b);
+    },1200);
+  }
+  addEventListener("pointermove",e=>{ if(e.pointerType!=="mouse") return; tx=clamp((e.clientX/innerWidth-.5)*2); ty=clamp((e.clientY/innerHeight-.5)*2); });
+  (function frame(){
+    cx+=(tx-cx)*.09; cy+=(ty-cy)*.09;
+    st.style.setProperty("--tx",cx.toFixed(3)); st.style.setProperty("--ty",cy.toFixed(3));
+    sl.style.transform=`rotateY(${(cx*13).toFixed(2)}deg) rotateX(${(-cy*13).toFixed(2)}deg)`;
+    requestAnimationFrame(frame);
+  })();
 })();
 </script>
 </body>
