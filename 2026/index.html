@@ -591,7 +591,7 @@ if (reduce) document.querySelectorAll('.route .plane').forEach(e=>e.remove());
   if (coarse){
     if (typeof DeviceOrientationEvent!=="undefined" && typeof DeviceOrientationEvent.requestPermission==="function") stage.addEventListener("pointerup", ask, {once:true}); else listen();
     const hint=document.getElementById("introSub");
-    if (hint && "DeviceOrientationEvent" in window) hint.textContent="Tap to start. Tilt your phone.";
+    if (hint && "DeviceOrientationEvent" in window) hint.textContent=" ";
   } else {
     addEventListener("pointermove",e=>{ tx=clamp((e.clientX/innerWidth-.5)*2); ty=clamp((e.clientY/innerHeight-.5)*2); });
   }
