@@ -3,7 +3,7 @@
 Hub at `/` (the vinyl cover) and one folder per year. This year lives at `/2026/`.
 
 ## Publish on GitHub Pages
-1. Create a new GitHub repo (e.g. `tj-unwrapped`) and upload everything in this folder (keep the folder structure, and the hidden `.nojekyll` file).
+1. Create a new GitHub repo (e.g. `tj-unwrapped`) and upload everything in this folder (keep the folder structure, and the hidden `.nojekyll` file). 
 2. Repo > Settings > Pages > Build and deployment: Source = "Deploy from a branch", Branch = `main`, folder `/ (root)`. Save.
 3. Same page > Custom domain: `tj-unwrapped.co.uk` (the `CNAME` file already says this). Tick "Enforce HTTPS" once it's available.
 4. At your domain registrar, add DNS records for `tj-unwrapped.co.uk`:
